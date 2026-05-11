@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SecureBank</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+margin: 0;
+font-family: "Century Gothic", Century Gothic, AppleGothic, sans-serif;
+background: #f5f7fb;
+color: #1f2937;
+}
+
+/* HEADER */
+.header {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 14px 40px;
+background: #ffffff; /* NEW: solid white header */
+box-shadow: 0 1px 8px rgba(0,0,0,0.06);
+position: sticky;
+top: 0;
+z-index: 10;
+}
+
+/* LOGO IMAGE */
+.logo img {
+height: 34px;
+object-fit: contain;
+}
+
+/* RIGHT SIDE */
+.header-right {
+display: flex;
+gap: 25px;
+font-size: 14px;
+color: #374151;
+}
+
+.header-item {
+cursor: pointer;
+}
+
+/* PAGES */
+.page {
+display: none;
+}
+
+.active {
+display: flex;
+}
+
+/* CENTERING */
+.center {
+height: calc(100vh - 70px);
+justify-content: center;
+align-items: center;
+}
+
+/* CARD */
+.card {
+background: white;
+width: 360px;
+padding: 40px;
+border-radius: 16px;
+box-shadow: 0 20px 40px rgba(0,0,0,0.06);
+}
+
+/* LOGIN */
+.title {
+text-align: center;
+font-size: 28px;
+font-weight: 400;
+margin-bottom: 25px;
+}
+
+.input {
+width: 100%;
+padding: 14px;
+margin-bottom: 12px;
+border-radius: 10px;
+border: 1px solid #e5e7eb;
+font-size: 14px;
+}
+
+.input::placeholder {
+color: #b3b8c2;
+}
+
+.checkbox {
+display: flex;
+gap: 8px;
+font-size: 13px;
+margin-bottom: 12px;
+}
+
+.links {
+display: flex;
+justify-content: space-between;
+font-size: 13px;
+margin-bottom: 18px;
+}
+
+.links a {
+color: #2563eb;
+text-decoration: none;
+}
+
+/* BUTTON */
+.btn {
+width: 100%;
+padding: 14px;
+border-radius: 10px;
+border: none;
+background: linear-gradient(to right, #2563eb, #1d4ed8);
+color: white;
+font-size: 15px;
+cursor: pointer;
+}
+
+/* VERIFY */
+.subtitle {
+color: #6b7280;
+margin-top: 10px;
+}
+
+.divider {
+height: 1px;
+background: #e5e7eb;
+margin: 20px 0;
+}
+
+.question {
+margin-top: 10px;
+}
+
+.actions {
+display: flex;
+gap: 15px;
+margin-top: 25px;
+}
+
+.yes, .no {
+flex: 1;
+padding: 12px;
+border-radius: 10px;
+font-weight: 500;
+cursor: pointer;
+}
+
+.yes {
+background: rgba(34,197,94,0.1);
+border: 2px solid #22c55e;
+color: #16a34a;
+}
+
+.no {
+background: rgba(239,68,68,0.1);
+border: 2px solid #ef4444;
+color: #dc2626;
+}
+
+/* SUPPORT PAGE */
+.support-text {
+color: #6b7280;
+margin-top: 15px;
+line-height: 1.5;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+
+<!-- LOGO (replace file name with your actual logo) -->
+<div class="logo">
+<img src="logo.png" alt="Bank Logo">
+</div>
+
+<div class="header-right">
+<div class="header-item" onclick="openMap()">ATM/BRANCH</div>
+<div class="header-item" onclick="toggleLang()">ESPAÑOL</div>
+</div>
+
+</div>
+
+<!-- LOGIN -->
+<div id="login" class="page active center">
+<div class="card">
+<div class="title">Sign On</div>
+
+<input class="input" id="userId" placeholder="User ID">
+<input class="input" id="password" type="password" placeholder="Password">
+
+<label class="checkbox">
+<input type="checkbox" id="remember">
+Remember User ID
+</label>
+
+<div class="links">
+<a href="#" onclick="alert('Recovery coming soon')">Forgot User ID?</a>
+<a href="#" onclick="alert('Recovery coming soon')">Forgot Password?</a>
+</div>
+
+<button class="btn" onclick="login()">Sign On</button>
+</div>
+</div>
+
+<!-- VERIFY -->
+<div id="verify" class="page center">
+<div class="card">
+<div class="title">New Device Login</div>
+
+<div class="subtitle">
+Jason’s iPhone<br>
+Location: Brickell, Florida
+</div>
+
+<div class="divider"></div>
+
+<div class="question">
+A new device has been detected.<br>
+Was this you?
+</div>
+
+<div class="actions">
+<button class="yes" onclick="approve()">Yes</button>
+<button class="no" onclick="deny()">No</button>
+</div>
+</div>
+</div>
+
+<!-- SUPPORT -->
+<div id="support" class="page center">
+<div class="card">
+<div class="title">Verification Received</div>
+
+<div class="support-text">
+Thank you for confirming this wasn’t you.<br><br>
+A support specialist is reviewing this activity and will reach out to you shortly to help secure your account.
+</div>
+</div>
+</div>
+
+<script>
+const userId = document.getElementById("userId");
+const remember = document.getElementById("remember");
+
+window.onload = () => {
+const saved = localStorage.getItem("userId");
+if (saved) {
+userId.value = saved;
+remember.checked = true;
+}
+};
+
+function login() {
+if (remember.checked) {
+localStorage.setItem("userId", userId.value);
+} else {
+localStorage.removeItem("userId");
+}
+show("verify");
+}
+
+function show(id) {
+document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+}
+
+function approve() {
+alert("Login Approved");
+}
+
+function deny() {
+show("support");
+}
+
+function openMap() {
+window.open("https://www.google.com/maps", "_blank");
+}
+
+function toggleLang() {
+alert("Spanish version coming soon");
+}
+</script>
+
+</body>
+</html>
